@@ -1,0 +1,26 @@
+<div class="row">
+  <% @students.each do |student| %>
+    <div class="col s6 m6">
+      <div class="card blue-grey darken-1" style="min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="card-content white-text" style="flex-grow: 1;">
+          <span class="card-title"><%= student.name %> — <%= student.email %></span>
+
+          <% if student.courses.any? %>
+            <p><strong>Course Enrollments:</strong></p>
+            <ul style="margin: 0;">
+              <% student.courses.each do |course| %>
+                <li><%= course.name %></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p><em>Course Enrollments: None</em></p>
+          <% end %>
+        </div>
+
+        <div class="card-action" style="margin-top: auto;">
+          <%= link_to "View Profile", student_path(student), class: "btn blue waves-effect waves-light" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

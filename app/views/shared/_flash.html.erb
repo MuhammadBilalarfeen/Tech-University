@@ -1,0 +1,47 @@
+<turbo-frame id="flash">
+  <% flash.each do |key, message| %>
+    <div class="card-panel flash-message <%= key %> white-text">
+      <%= message %>
+    </div>
+  <% end %>
+
+  <script>
+    document.addEventListener("turbo:load", () => {
+      const flashes = document.querySelectorAll(".flash-message");
+      flashes.forEach(flash => {
+        setTimeout(() => {
+          flash.style.opacity = "0";
+          flash.style.transform = "translateY(-10px)";
+          setTimeout(() => flash.remove(), 500); // remove after fade-out
+        }, 4500); // stay visible for 4.5s
+      });
+    });
+  </script>
+
+  <style>
+    .flash-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 14px 20px;
+      border-radius: 6px;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Materialize color classes for flash types */
+    .flash-message.notice {
+      background-color: #43a047; /* green darken-1 */
+    }
+
+    .flash-message.alert,
+    .flash-message.error {
+      background-color: #e53935; /* red darken-1 */
+    }
+
+    .flash-message.info {
+      background-color: #039be5; /* light-blue darken-1 */
+    }
+  </style>
+</turbo-frame>

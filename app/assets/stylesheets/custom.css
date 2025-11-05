@@ -1,0 +1,19 @@
+Sticky footer CSShtml,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.sign-up-form {
+
+  padding-top: 30px;
+}
